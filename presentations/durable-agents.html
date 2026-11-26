@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Durable Agents in .NET | AI NEXT</title>
+  <link rel="icon" href="data:,">
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 20px/1.5 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+    a { color: var(--cp-link); text-underline-offset: 4px; }
+    button, select { font: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid var(--cp-border-strong); border-radius: 0.625rem; background: var(--cp-surface); color: var(--cp-text); cursor: pointer; }
+    button:hover { border-color: var(--cp-accent); }
+    button:disabled { opacity: 0.45; cursor: default; }
+    :focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 4px; }
+    .masthead { padding: 12px 32px; display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--cp-border); color: var(--cp-text-muted); font-size: 14px; }
+    .masthead strong { color: var(--cp-accent); letter-spacing: 0.1em; }
+    main { max-width: 1440px; margin: auto; }
+    .slide { min-height: calc(100vh - 144px); padding: 36px 64px 56px; }
+    .js .slide { display: none; }
+    .js .slide.active, .js.all .slide { display: block; }
+    .all .slide { border-bottom: 1px solid var(--cp-border); }
+    .eyebrow { color: var(--cp-accent); font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 12px; }
+    h1 { font-size: clamp(44px, 5.6vw, 80px); line-height: 1.08; max-width: 1000px; margin: 24px 0; letter-spacing: -0.035em; }
+    h2 { font-size: clamp(30px, 3.2vw, 48px); line-height: 1.15; margin: 8px 0 28px; letter-spacing: -0.025em; }
+    h3 { font-size: 22px; line-height: 1.25; margin: 0 0 12px; }
+    p { margin: 0 0 16px; }
+    .subtitle { font-size: 28px; max-width: 1000px; color: var(--cp-text-muted); }
+    .small { color: var(--cp-text-muted); font-size: 17px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+    .badge { padding: 8px 16px; background: var(--cp-accent-soft); color: var(--cp-accent); border-radius: 0.625rem; font-size: 16px; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 24px; background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; min-width: 0; }
+    .card p:last-child { margin-bottom: 0; }
+    .accent { background: var(--cp-accent-soft); border-color: var(--cp-accent); }
+    .takeaway { margin-top: 28px; font-size: 22px; font-weight: 600; color: var(--cp-accent); }
+    .metric { font-size: 64px; line-height: 1.1; color: var(--cp-accent); display: block; font-weight: 700; }
+    .step { font-size: 36px; color: var(--cp-accent); font-weight: 700; display: block; margin-bottom: 12px; }
+    .flow { display: flex; align-items: stretch; gap: 16px; margin: 28px 0; }
+    .flow .card { flex: 1; }
+    .arrow { align-self: center; color: var(--cp-accent); font-size: 28px; }
+    pre { margin: 12px 0 0; padding: 20px; background: var(--cp-surface-soft); border: 1px solid var(--cp-border); border-radius: 0.625rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 18px; }
+    code { font-family: Consolas, "Courier New", Courier, monospace; overflow-wrap: anywhere; }
+    :not(pre) > code { font-size: 0.87em; background: var(--cp-surface-soft); padding: 2px 6px; border-radius: 4px; }
+    ul, ol { padding-left: 24px; margin: 0; }
+    li { margin-bottom: 10px; }
+    table { border-collapse: collapse; width: 100%; font-size: 17px; }
+    th, td { padding: 8px 12px; border-bottom: 1px solid var(--cp-border); text-align: left; }
+    th { color: var(--cp-accent); }
+    .notes { display: none; margin-top: 28px; padding: 20px; border: 1px dashed var(--cp-border-strong); border-radius: 0.625rem; font-size: 17px; color: var(--cp-text-soft); }
+    .show-notes .notes { display: block; }
+    .controls { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; background: var(--cp-panel-strong); border-top: 1px solid var(--cp-border); }
+    .counter { min-width: 68px; text-align: center; font-size: 15px; color: var(--cp-text-muted); }
+    #jump { max-width: 300px; }
+    .hint { margin-left: 8px; font-size: 13px; color: var(--cp-text-muted); }
+    @media (max-width: 850px) {
+      .slide { padding: 24px 24px 40px; }
+      .grid, .thirds { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .arrow { transform: rotate(90deg); }
+      .masthead { padding: 12px 24px; }
+      .subtitle { font-size: 23px; }
+      .hint { display: none; }
+      #jump { max-width: 180px; }
+      .controls { position: static; }
+      body { font-size: 18px; }
+    }
+    @media print {
+      .masthead, .controls, .notes { display: none !important; }
+      .js .slide, .slide { display: block !important; min-height: auto; break-after: page; padding: 24px; }
+      .slide:last-child { break-after: auto; }
+      h1 { font-size: 54px; }
+      h2 { font-size: 32px; }
+      pre, .card { break-inside: avoid; }
+      a { color: var(--cp-text); }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead"><strong>AI NEXT / DURABLE AGENTS IN .NET</strong><span>180 minutes · synthetic data · local DTS</span></header>
+  <main aria-label="Workshop slides">
+    <section class="slide" id="slide-1" data-title="Durable Agents in .NET">
+      <p class="eyebrow">Orchestrations first. Agents second. Evidence always.</p>
+      <h1>Durable Agents and<br>Agent Workflows in .NET</h1>
+      <p class="subtitle">Keep progress when the worker disappears. Keep business invariants when work repeats.</p>
+      <div class="badges"><span class="badge">5 guided labs</span><span class="badge">110 hands-on minutes</span><span class="badge">No paid model endpoint</span></div>
+      <p><a href="../labs/README.md">Labs</a> · <a href="../docs/course.md">Course</a> · <a href="../docs/preflight.md">Preflight</a></p>
+      <aside class="notes">Project ConferenceTrip &amp; PassBooking from samples, never the exact WidgetOrder lab solution. Lose a manager wait, then add durability before AI. Learners transfer the patterns to widgets; their package/bootstrap work and Support/Policy/Tone remain unchanged.</aside>
+    </section>
+    <section class="slide" id="slide-2" data-title="The 180-minute plan">
+      <p class="eyebrow">One course, two deliveries</p><h2>180 minutes. Five observable checkpoints.</h2>
+      <div class="grid">
+        <div class="card"><h3>Orchestration and business safety</h3><table aria-label="First half schedule"><tr><th>Minutes</th><th>Activity</th></tr><tr><td>00–20</td><td>Setup + orchestration primer</td></tr><tr><td>20–45</td><td>Lab 1 · Ordinary orchestration</td></tr><tr><td>45–55</td><td>DTS history and replay</td></tr><tr><td>55–75</td><td>Lab 2 · Worker recovery</td></tr><tr><td>75–85</td><td>Break · leave DTS running</td></tr></table></div>
+        <div class="card"><h3>Stock, agents and coordination</h3><table aria-label="Second half schedule"><tr><th>Minutes</th><th>Activity</th></tr><tr><td>85–95</td><td>Reservation primer</td></tr><tr><td>95–115</td><td>Lab 3 · Stock consistency</td></tr><tr><td>115–125</td><td>Durable agent boundary</td></tr><tr><td>125–150</td><td>Lab 4 · Session + AI result</td></tr><tr><td>150–170</td><td>Lab 5 · Specialist workflow</td></tr><tr><td>170–180</td><td>Evidence and wrap-up</td></tr></table></div>
+      </div>
+      <aside class="notes">Lab minutes: 25 + 20 + 20 + 25 + 20 = 110. Preserve the ten-minute break. The stock contract comes before AI can describe it. Use prepared solutions when blocked, but still perform each observation.</aside>
+    </section>
+    <section class="slide" id="slide-3" data-title="Three state owners">
+      <p class="eyebrow">Opening · 00–10</p><h2>If the process dies, who knows?</h2>
+      <div class="grid thirds"><div class="card"><span class="step">01</span><h3>Client / worker</h3><p>Schedules requests and runs C#. Process memory can disappear.</p></div><div class="card accent"><span class="step">02</span><h3>DTS history</h3><p>Recorded results, waits and durable agent state reconstruct progress.</p></div><div class="card"><span class="step">03</span><h3>Inventory / tools</h3><p>Own atomic writes, business identity, expiry and deduplication.</p></div></div>
+      <p class="takeaway">A durable workflow is not a distributed ACID transaction.</p>
+      <aside class="notes">Ask learners to place conversation state, local session address, inventory hold and approval in the appropriate boxes. The emulator and SQLite have separate lifecycles. Never reset either during the recovery observation.</aside>
+    </section>
+    <section class="slide" id="slide-4" data-title="Find your lab">
+      <p class="eyebrow">Local and buildable</p><h2>A starter, a checkpoint, a reference.</h2>
+      <div class="grid"><div class="card"><h3>Learner workspace</h3><pre><code>labs/
+  lab-01-orchestration/
+    README.md
+    start/       ← implement OrderWorkflow.cs
+    solution/    ← working checkpoint
+  lab-02-recovery/ … lab-05-agent-workflows/</code></pre></div><div class="card"><h3>Shared wiring, not copied infrastructure</h3><pre><code>shared/Workshop.Common/   ← store + contracts
+shared/Hosting/           ← client/worker wiring
+samples/completed-workshop/
+samples/order-stock-consistency/
+presentations/durable-agents.html</code></pre><p class="small">Every lab variant builds. Its unfinished target throws until implemented.</p></div></div>
+      <aside class="notes">Use the repository root as the working directory. Every project imports shared wiring; do not copy a starter directory out of the checkout. Stop the previous worker before switching variants. On a shared task hub, workers with identical names compete for tasks.</aside>
+    </section>
+    <section class="slide" id="slide-5" data-title="Orchestration without AI">
+      <p class="eyebrow">Primer · 10–20</p><h2>Schedule effects. Do not execute them in replay.</h2>
+      <div class="flow"><div class="card"><h3>Client</h3><p>Start instance; query status; raise events.</p></div><span class="arrow" aria-hidden="true">→</span><div class="card accent"><h3>Orchestration</h3><p>Deterministic coordination and durable waits.</p></div><span class="arrow" aria-hidden="true">→</span><div class="card"><h3>Activity</h3><p>I/O, business service calls and uncertain effects.</p></div></div>
+      <p class="small">Instructor ConferenceTrip: eligibility → $680 flight + 3 × $220 hotel → manager decision. Student assignment: WidgetOrder.</p>
+      <pre><code>await context.CallActivityAsync&lt;string&gt;("CheckEligibility", trip);
+var results = await Task.WhenAll(
+    context.CallActivityAsync&lt;string&gt;("FlightEstimate", trip),
+    context.CallActivityAsync&lt;string&gt;("HotelEstimate", trip));</code></pre>
+      <aside class="notes">Project TripWorkflow from the completed sample, not the lab solution. In Lab 1, learners install two Durable Task NuGets into the prepared web API, write local appsettings and Program.cs, and add BasicsAsync/local records to OrderWorkflow.cs. Labs 2–5 keep prepared shared hosting. Assume learners forked the repository and cloned their fork.</aside>
+    </section>
+    <section class="slide" id="slide-6" data-title="Lab 1: plain async to durable">
+      <p class="eyebrow">Lab 1 · 20–45 · 25 minutes</p><h2>Lose an order. Then make it durable.</h2>
+      <p>Plain sequential calls have only process memory. Stop at approval: the wait disappears and rerunning repeats all three calls.</p>
+      <div class="grid"><div class="card"><h3>You own the bootstrap</h3><ol><li>Local AppHost: naive loss/rerun, no Durable Task SDK.</li><li>Add two Durable Task NuGets to the web API.</li><li>Write appsettings, Basics and local Program.cs.</li><li>Rebuild/start worker only; keep emulator alive.</li><li>Start, approve/decline; inspect DTS History.</li></ol></div><div class="card accent"><span class="metric">3</span><h3>Recorded activity schedules</h3><p>Validate first; Price + Delivery fan out.</p><p>Client + worker: same scheduler connection.</p><p><a href="../labs/lab-01-orchestration/README.md">Open five hands-on steps</a></p></div></div>
+      <aside class="notes">Keep 5/8/12 minutes and 180 total. Launch the local AppHost with Aspire/IDE. The untouched Lab 1 web API serves the naive path and returns 501 for durable starts until bootstrap is added. Learners run two exact dotnet add commands, write local appsettings, add BasicsAsync/local records, and replace local Program.cs with AddDurableTaskWorker/AddDurableTaskClient and matching UseDurableTaskScheduler calls. DTS_CONNECTION overrides JSON for Aspire's private allocation. Lab 1 avoids shared Hosting, inventory and AI; Labs 2–5 remain prewired so learners install the SDK once. Rebuild/start only worker; use Actions and Scalar to inspect the proposal, send a decision and inspect the outcome and history. Emulator histories are in memory; restarting it is not recovery.</aside>
+    </section>
+    <section class="slide" id="slide-7" data-title="DTS history and replay">
+      <p class="eyebrow">Primer · 45–55</p><h2>Replay repeats control flow, not recorded effects.</h2>
+      <div class="grid"><div class="card"><h3>ConferenceTrip recorded completion</h3><p>Same trip consumes saved eligibility/flight/hotel results.</p><pre><code>TaskScheduled → TaskCompleted
+worker stops
+replay → same 3 schedules
+CurrentUtcDateTime.AddMinutes(3)</code></pre></div><div class="card accent"><h3>Effect before result</h3><p>A pass hold can commit before DTS records its result.</p><pre><code>HoldSeat commits → process fails
+no recorded result → retry
+pass inventory must deduplicate</code></pre></div></div>
+      <p class="takeaway">History is evidence of scheduling. Store state is evidence of the business effect.</p>
+      <aside class="notes">Do not say activities always rerun on replay, or never rerun. Distinguish recorded results from uncertain attempts. The inventory operation key addresses the second window; the scheduler alone cannot.</aside>
+    </section>
+    <section class="slide" id="slide-8" data-title="Lab 2: restart only the worker">
+      <p class="eyebrow">Lab 2 · 55–75 · 20 minutes</p><h2>Same instance. New worker PID.</h2>
+      <div class="flow"><div class="card"><span class="step">1</span><h3>Wait</h3><p>Use replay-safe time. Reach AwaitingApproval and save history.</p></div><span class="arrow" aria-hidden="true">→</span><div class="card"><span class="step">2</span><h3>Replace</h3><p>Stop only your worker. Keep DTS and SQLite alive.</p></div><span class="arrow" aria-hidden="true">→</span><div class="card accent"><span class="step">3</span><h3>Signal</h3><p>Restart the same binary. Approve the exact proposal before expiry.</p></div></div>
+      <p class="takeaway">Before / after: still three activity schedules. No stock effects.</p><p><a href="../labs/lab-02-recovery/README.md">Open Lab 2</a></p>
+      <aside class="notes">Implement the deterministic deadline before starting this observation, then change no code. The wait is three minutes; if it expires, explain the timeout and choose a fresh operation. Do not restart the emulator to simulate a worker failure.</aside>
+    </section>
+    <section class="slide" id="slide-9" data-title="Break without resetting state">
+      <p class="eyebrow">Break · 75–85</p><h2>Leave the state owners alone.</h2>
+      <div class="grid"><div class="card accent"><span class="metric">10</span><h3>Minutes to pause</h3><p>Leave the scheduler running. Finish or cancel your own pending work.</p></div><div class="card"><h3>After the break</h3><p>Fresh business IDs for stock exercises. Do not point old history at a new empty database.</p><p>Use the checkpoint if setup is blocking learning; label any unexecuted observation honestly.</p></div></div>
+      <aside class="notes">A pending three-minute approval cannot survive a ten-minute break unexpired. Do not interpret that timeout as a durability defect. Check readiness for inventory work without erasing classroom history.</aside>
+    </section>
+    <section class="slide" id="slide-10" data-title="A stock check is not a hold">
+      <p class="eyebrow">Instructor ConferenceTrip · 85–95</p><h2>Twelve engineers. The LAST conference pass.</h2>
+      <div class="grid"><div class="card"><h3>Three passes, team uses two</h3><pre><code>Engineer A: sees one pass available
+Engineer B: takes the LAST pass
+Engineer A: gets budget quote → tries booking</code></pre><p>Another check merely moves the race.</p></div><div class="card accent"><h3>Pass inventory owns the contract</h3><pre><code>Atomic HoldSeat
+→ immutable pass + budget + expiry
+→ exact manager approval
+→ ConfirmSeat or ReleaseSeat</code></pre><p>Hold expiry ≠ price validity. A hold is not a booking.</p></div></div>
+      <aside class="notes">Recorded stock availability is a past observation. Replay reusing it did not create the race. Atomicity belongs in the inventory transaction. Explain quote validity and hold validity as separate policies.</aside>
+    </section>
+    <section class="slide" id="slide-11" data-title="Lab 3: immutable order approval">
+      <p class="eyebrow">Lab 3 · 95–115 · 20 minutes</p><h2>Approve this proposal, not the next draft.</h2>
+      <div class="grid"><div class="card"><h3>Inspect the contract</h3><ul><li>Item, quantity and unit price.</li><li>Quote and reservation identities.</li><li>Price valid until; hold expires at.</li><li>Proposal fingerprint and human decision.</li></ul></div><div class="card accent"><h3>Implement / verify</h3><p>Schedule Reserve with retry options. Keep the prepared store intact.</p><p>Run last-item concurrency, fake-clock expiry, mismatch, cancellation and repeated-request checks.</p><p><a href="../labs/lab-03-stock-consistency/README.md">Open Lab 3</a> · <a href="../samples/order-stock-consistency/README.md">Stock reference</a></p></div></div>
+      <aside class="notes">Twelve requests compete for one remaining item in the unit test. Exactly one hold succeeds. Default hold is three minutes; price validity is ten. The tests also inject a shorter price validity than hold validity.</aside>
+    </section>
+    <section class="slide" id="slide-12" data-title="Close the write/result gap">
+      <p class="eyebrow">Stock consistency debrief</p><h2>The retry must mean the same operation.</h2>
+      <div class="flow"><div class="card"><h3>Stable key</h3><p><code>reserve:&lt;orderId&gt;:v1</code> binds an immutable request.</p></div><span class="arrow" aria-hidden="true">→</span><div class="card accent"><h3>Atomic write</h3><p>Store the effect and idempotency outcome together.</p></div><span class="arrow" aria-hidden="true">→</span><div class="card"><h3>Uncertain result</h3><p>Retry reuses the reservation, not another stock item.</p></div></div>
+      <p class="takeaway">Expired / released holds cannot be resurrected by an old reserve retry.</p>
+      <aside class="notes">WORKSHOP_FAIL_AFTER_COMMIT deterministically throws after SQLite commits. It is not exhaustive crash-window testing. Confirm/release retries return stored results. Reserve retries return current Expired/Released status where appropriate. Expiry is reclaimed transactionally on the next inventory operation, not by a sweeper.</aside>
+    </section>
+    <section class="slide" id="slide-13" data-title="Session versus workflow">
+      <p class="eyebrow">Primer · 115–125</p><h2>Remembering is not coordinating.</h2>
+      <div class="grid thirds"><div class="card"><h3>Ordinary agent</h3><p>Runs inference and tools. Process-local state is not a recovery contract.</p></div><div class="card accent"><h3>Durable session</h3><p>A real extension session addresses conversation state retained by DTS.</p></div><div class="card"><h3>Durable workflow</h3><p>Coordinates activities, agents, waits, events and compensation.</p></div></div>
+      <p class="takeaway">The model execution boundary is durable; the business side effect still needs its own contract.</p>
+      <aside class="notes">Use Microsoft.Agents.AI.DurableTask 1.16.0 from the verified pins. Opaque local session files are addresses, not a chat-history implementation. A session is not automatically an orchestration or an idempotent commerce tool.</aside>
+    </section>
+    <section class="slide" id="slide-14" data-title="Put AI behind the durable boundary">
+      <p class="eyebrow">ConferenceTrip → TripWithConcierge</p><h2>The agent explains. The human authorizes.</h2>
+      <div class="grid"><div class="card"><h3>Durable scheduling API</h3><pre><code>      var agent = context.GetAgent("TravelConcierge");
+var session = await agent.CreateSessionAsync();
+var response = await agent.RunAsync(prompt, session);
+return response.Text;</code></pre></div><div class="card accent"><h3>Do not cross these wires</h3><p>No direct IChatClient or HTTP call inside replayed coordination.</p><p>No mutation of the reserved proposal by an AI reply.</p><p>No friendly-language approval replacing the exact proposal ID.</p></div></div>
+      <p class="takeaway">TLV / vegetarian → worker restart → recall airport / meal. Same session.</p>
+      <p class="small">TripWithConcierge explains an immutable pass/budget proposal. Restart/cancel: zero extra provider calls; no mutation or approval.</p>
+      <aside class="notes">An entity is an addressed durable state owner for conversation and turn processing, not the orchestrator or inventory. GetAgent returns the supported durable proxy; these awaits use its request/result protocol, unlike arbitrary async I/O. The local session file is an address only. A call before the turn checkpoint may repeat. The provider is scripted, records invocation evidence in SQLite and exercises the real durable-agent extension. It does not evaluate model reasoning, token costs, prompt robustness or a paid provider's retry guarantees.</aside>
+    </section>
+    <section class="slide" id="slide-15" data-title="Lab 4: durable session and AI result">
+      <p class="eyebrow">Lab 4 · 125–150 · 25 minutes</p><h2>Continue a session. Reuse a recorded result.</h2>
+      <div class="grid"><div class="card"><span class="step">A</span><h3>Session continuity</h3><p>Chat once, restart only the worker, then reuse the same session key and inspect its recalled details.</p></div><div class="card accent"><span class="step">B</span><h3>Workflow continuity</h3><p>Implement the agent turn; run an AI order to AwaitingApproval. Restart, cancel the same instance and compare evidence.</p><p>Same proposal; no repeated recorded explanation; hold released.</p></div></div>
+      <p><a href="../labs/lab-04-durable-agents/README.md">Open Lab 4</a></p>
+      <aside class="notes">Read the restart sequence before starting the three-minute hold; the eleven-minute observation block includes preparation/debrief. If the hold times out, inspect that outcome and released stock; never extend pending deadlines. Chat alone does not hit the local AgentTurnAsync TODO; the AI order path must run too. Separate session key, orchestration ID and business key. A provider call interrupted before checkpointing can repeat: no exactly-once claim.</aside>
+    </section>
+    <section class="slide" id="slide-16" data-title="Coordinate specialists, do not automate authority">
+      <p class="eyebrow">Second bounded AI decision</p><h2>Two experts, then one synthesis.</h2>
+      <div class="flow"><div class="card"><h3>Cancelled flight</h3><p>ConferenceTrip rebooking exception.</p></div><span class="arrow" aria-hidden="true">→</span><div class="card accent"><h3>Compliance + Finance</h3><p>Concurrent durable runs; separate sessions.</p></div><span class="arrow" aria-hidden="true">→</span><div class="card"><h3>TravelConcierge</h3><p>DraftReady: join findings; no booking or payout.</p></div></div>
+      <p class="takeaway">Imperative Durable Task coordination, not an Agent Framework graph workflow.</p>
+      <aside class="notes">Instructor uses RebookingException: three recorded calls, no automatic booking, payout or inventory mutation. Students independently implement Policy/Tone → Support for WidgetOrder. Fixed templates show durable fan-out/fan-in, not model reasoning or conditional routing.</aside>
+    </section>
+    <section class="slide" id="slide-17" data-title="Lab 5: bounded agent workflow">
+      <p class="eyebrow">Lab 5 · 150–170 · 20 minutes</p><h2>A draft with three observable calls.</h2>
+      <div class="grid"><div class="card"><h3>Implement</h3><ol><li>Complete ExpertsAsync using separate sessions.</li><li>Await Policy and Tone together.</li><li>Let the prepared workflow synthesize with Support.</li><li>Inspect history, final draft and evidence delta.</li></ol></div><div class="card accent"><span class="metric">3</span><h3>New provider records</h3><p>Policy once. Tone once. Support once.</p><p>Change the ticket with a new ID; identify the synthetic template boundary.</p><p><a href="../labs/lab-05-agent-workflows/README.md">Open Lab 5</a></p></div></div>
+      <aside class="notes">Measure the evidence delta, not the lifetime count from prior labs. The automated lab run gives each variant its own SQLite state. Ask what additional authority checks would be needed before sending a real message or refund.</aside>
+    </section>
+    <section class="slide" id="slide-18" data-title="Trip safety across the agent boundary">
+      <p class="eyebrow">Bring the two halves together</p><h2>Durability and consistency solve different failures.</h2>
+      <div class="grid"><div class="card"><h3>DTS + durable agents</h3><ul><li>Reconstruct recorded progress.</li><li>Continue durable conversation state.</li><li>Coordinate specialists and external waits.</li></ul></div><div class="card accent"><h3>Inventory + application policy</h3><ul><li>Reserve atomically; enforce expiry.</li><li>Bind approval to exact immutable data.</li><li>Deduplicate uncertain business effects.</li></ul></div></div>
+      <p class="takeaway">An agent cannot approve a different offer just because the old one expired.</p>
+      <aside class="notes">Revisit the opening question. Compensation is best effort while a worker is alive; expiry is the inventory-side safety net. Cooperative cancellation is not forced termination, and an already committed confirmation is not undone by a late cancel event.</aside>
+    </section>
+    <section class="slide" id="slide-19" data-title="Prove only what you measured">
+      <p class="eyebrow">Wrap-up · 170–180</p><h2>Green status is not the whole experiment.</h2>
+      <div class="grid"><div class="card"><h3>Collect both kinds of evidence</h3><pre><code>status + history
+stock + proposal identity
+provider invocation evidence
+unit tests + bounded integration checks</code></pre></div><div class="card accent"><h3>Repeatable checks</h3><pre><code>dotnet build DurableAgentsWorkshop.slnx
+dotnet test tests\Workshop.Tests\Workshop.Tests.csproj
+.\scripts\Test-Labs.ps1
+.\scripts\Test-PackageVersions.ps1</code></pre><p class="small"><strong>Test-Labs: instructor / unmodified checkout only.</strong> After TODO edits: build, unit tests and each lab's manual checkpoint observations.</p></div></div>
+      <aside class="notes">Validation checks naive loss/rerun, later starter failures, all durable solutions and recovery/retry cases. It uses its own private emulator and retains logs. Never point it at a learner's hub or assume passing tests establish a three-hour class pace.</aside>
+    </section>
+    <section class="slide" id="slide-20" data-title="Before production">
+      <p class="eyebrow">What the classroom does not certify</p><h2>Keep the boundaries. Replace the shortcuts.</h2>
+      <div class="grid thirds"><div class="card"><h3>Authority</h3><p>Authenticated clients/events, authorization and audited exact approvals.</p></div><div class="card"><h3>Operations</h3><p>Production scheduler persistence, protected stores, compatible versioning and monitoring.</p></div><div class="card accent"><h3>Uncertainty</h3><p>Provider retries/reconciliation, retention/redaction and real crash-window testing.</p></div></div>
+      <p class="takeaway">Worker restart is not emulator disaster recovery. Scripted AI is not model-quality evaluation.</p>
+      <aside class="notes">Untested: emulator restart persistence, crash during an uncommitted provider call, hard-termination cleanup, arbitrary upgrades, regional failover and production deployment. Inventory expiry uses fake-clock tests; full orchestration timeout coverage is not claimed.</aside>
+    </section>
+    <section class="slide" id="slide-21" data-title="Take the next safe step">
+      <p class="eyebrow">The final three questions</p><h2>Who remembers? Who commits? Who authorizes?</h2>
+      <div class="grid thirds"><div class="card"><span class="step">1</span><h3>Remember</h3><p>Point to recorded history and the durable session.</p></div><div class="card"><span class="step">2</span><h3>Commit</h3><p>Point to the atomic inventory operation and stable business key.</p></div><div class="card accent"><span class="step">3</span><h3>Authorize</h3><p>Point to the exact approved proposal, not an agent's prose.</p></div></div>
+      <p class="takeaway">A small observable contract beats a large untested guarantee.</p>
+      <p><a href="../labs/README.md">Lab index</a> · <a href="../samples/README.md">Reference samples</a> · <a href="../docs/instructor.md">Instructor notes</a> · <a href="../docs/sources.md">Sources</a></p>
+      <aside class="notes">Ask each learner for one observed invariant and one untested boundary. Finish or cancel your own work before stopping your worker. Never delete a shared emulator. Repeat the same course using the documented fresh-state delivery procedure.</aside>
+    </section>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button id="previous" type="button" aria-label="Previous slide">← Previous</button>
+    <span class="counter" id="counter" aria-live="polite"></span>
+    <button id="next" type="button" aria-label="Next slide">Next →</button>
+    <select id="jump" aria-label="Jump to slide"></select>
+    <button id="notes" type="button" aria-pressed="false">Notes (N)</button>
+    <button id="overview" type="button" aria-pressed="false">All slides (A)</button>
+    <button id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
+    <span class="hint">← → / PageUp PageDown · Home End · N notes · A overview</span>
+  </nav>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".slide")];
+      const jump = document.getElementById("jump");
+      const counter = document.getElementById("counter");
+      const previous = document.getElementById("previous");
+      const next = document.getElementById("next");
+      const overview = document.getElementById("overview");
+      const notes = document.getElementById("notes");
+      let index = 0;
+      slides.forEach((slide, position) => {
+        const option = document.createElement("option");
+        option.value = String(position);
+        option.textContent = `${position + 1}. ${slide.dataset.title}`;
+        jump.append(option);
+      });
+      function show(position, updateHash = true) {
+        index = Math.max(0, Math.min(slides.length - 1, position));
+        slides.forEach((slide, current) => slide.classList.toggle("active", current === index));
+        jump.value = String(index);
+        counter.textContent = `${index + 1} / ${slides.length}`;
+        previous.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        if (updateHash) history.replaceState(null, "", `#${slides[index].id}`);
+        if (!document.documentElement.classList.contains("all")) window.scrollTo(0, 0);
+      }
+      function fromHash() {
+        const found = slides.findIndex(slide => `#${slide.id}` === window.location.hash);
+        show(found < 0 ? 0 : found, false);
+      }
+      function toggle(button, className) {
+        const enabled = document.documentElement.classList.toggle(className);
+        button.setAttribute("aria-pressed", String(enabled));
+        if (className === "all" && !enabled) show(index);
+      }
+      previous.addEventListener("click", () => show(index - 1));
+      next.addEventListener("click", () => show(index + 1));
+      jump.addEventListener("change", () => show(Number(jump.value)));
+      overview.addEventListener("click", () => toggle(overview, "all"));
+      notes.addEventListener("click", () => toggle(notes, "show-notes"));
+      document.getElementById("theme").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        document.documentElement.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+      });
+      window.addEventListener("hashchange", fromHash);
+      window.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey ||
+            event.target.closest("input, textarea, select, button, a")) return;
+        if (event.key === "ArrowRight" || event.key === "PageDown") {
+          event.preventDefault(); show(index + 1);
+        } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+          event.preventDefault(); show(index - 1);
+        } else if (event.key === "Home") {
+          event.preventDefault(); show(0);
+        } else if (event.key === "End") {
+          event.preventDefault(); show(slides.length - 1);
+        } else if (event.key.toLowerCase() === "n") {
+          toggle(notes, "show-notes");
+        } else if (event.key.toLowerCase() === "a") {
+          toggle(overview, "all");
+        }
+      });
+      fromHash();
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</body>
+</html>

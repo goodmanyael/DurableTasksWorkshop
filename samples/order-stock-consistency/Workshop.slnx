@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StockConsistency.csproj" />
+  <Project Path="../../shared/Workshop.ServiceDefaults/Workshop.ServiceDefaults.csproj" />
+  <Project Path="../completed-workshop/Workshop.csproj" />
+  <Project Path="AppHost/AppHost.csproj" />
+</Solution>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Lab04.Solution.csproj" />
+  <Project Path="../../../shared/Workshop.ServiceDefaults/Workshop.ServiceDefaults.csproj" />
+  <Project Path="AppHost/AppHost.csproj" />
+</Solution>

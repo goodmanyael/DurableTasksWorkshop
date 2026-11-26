@@ -1,0 +1,6 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <Import Project="..\..\..\..\shared\Workshop.AppHost.props" />
+  <ItemGroup>
+    <ProjectReference Include="..\Lab03.Solution.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+{
+  "name": "durable-workshop-typescript-order-recovery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Source compiled by labs/typescript; no separate install or dependencies."
+}

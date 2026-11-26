@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <AssemblyName>Workshop</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="AppHost\**\*.cs" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Workshop.Common\Workshop.Common.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Workshop.ServiceDefaults\Workshop.ServiceDefaults.csproj" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hosting\Program.cs" Link="Hosting\Program.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hosting\HttpApi.cs" Link="Hosting\HttpApi.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\labs\lab-01-orchestration\Api.cs" Link="Hosting\NaiveApi.cs" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.21.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,33 @@
+# Build output
+**/bin/
+**/obj/
+*.binlog
+TestResults/
+labs/typescript/dist/
+**/dist/
+
+# Dependencies
+**/node_modules/
+
+# Workshop runtime state
+.workshop/
+*.db
+*.db-shm
+*.db-wal
+
+# IDE and local tooling
+**/.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+**/aspire.config.json
+**/Properties/launchSettings.json
+!**/AppHost/Properties/launchSettings.json
+!samples/source-generator/Properties/launchSettings.json
+
+# Local secrets and environment
+.env
+.env.*
+appsettings.Development.local.json
+*.pfx

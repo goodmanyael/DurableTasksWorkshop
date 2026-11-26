@@ -1,0 +1,3 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <Import Project="..\..\..\shared\Workshop.AppHost.props" />
+</Project>

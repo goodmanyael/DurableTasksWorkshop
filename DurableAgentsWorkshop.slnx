@@ -1,0 +1,86 @@
+<Solution>
+  <Folder Name="/labs/" />
+  <Folder Name="/labs/lab-01-orchestration/" />
+  <Folder Name="/labs/lab-01-orchestration/solution/">
+    <Project Path="labs/lab-01-orchestration/solution/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-01-orchestration/solution/Lab01.Solution.csproj" />
+  </Folder>
+  <Folder Name="/labs/lab-01-orchestration/start/">
+    <Project Path="labs/lab-01-orchestration/start/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-01-orchestration/start/Lab01.Start.csproj" />
+  </Folder>
+  <Folder Name="/labs/lab-02-recovery/" />
+  <Folder Name="/labs/lab-02-recovery/solution/">
+    <Project Path="labs/lab-02-recovery/solution/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-02-recovery/solution/Lab02.Solution.csproj" />
+  </Folder>
+  <Folder Name="/labs/lab-02-recovery/start/">
+    <Project Path="labs/lab-02-recovery/start/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-02-recovery/start/Lab02.Start.csproj" />
+  </Folder>
+  <Folder Name="/labs/lab-03-stock-consistency/" />
+  <Folder Name="/labs/lab-03-stock-consistency/solution/">
+    <Project Path="labs/lab-03-stock-consistency/solution/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-03-stock-consistency/solution/Lab03.Solution.csproj" />
+  </Folder>
+  <Folder Name="/labs/lab-03-stock-consistency/start/">
+    <Project Path="labs/lab-03-stock-consistency/start/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-03-stock-consistency/start/Lab03.Start.csproj" />
+  </Folder>
+  <Folder Name="/labs/lab-04-durable-agents/" />
+  <Folder Name="/labs/lab-04-durable-agents/solution/">
+    <Project Path="labs/lab-04-durable-agents/solution/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-04-durable-agents/solution/Lab04.Solution.csproj" />
+  </Folder>
+  <Folder Name="/labs/lab-04-durable-agents/start/">
+    <Project Path="labs/lab-04-durable-agents/start/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-04-durable-agents/start/Lab04.Start.csproj" />
+  </Folder>
+  <Folder Name="/labs/lab-05-agent-workflows/" />
+  <Folder Name="/labs/lab-05-agent-workflows/solution/">
+    <Project Path="labs/lab-05-agent-workflows/solution/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-05-agent-workflows/solution/Lab05.Solution.csproj" />
+  </Folder>
+  <Folder Name="/labs/lab-05-agent-workflows/start/">
+    <Project Path="labs/lab-05-agent-workflows/start/AppHost/AppHost.csproj" />
+    <Project Path="labs/lab-05-agent-workflows/start/Lab05.Start.csproj" />
+  </Folder>
+  <Folder Name="/labs/typescript/" />
+  <Folder Name="/labs/typescript/lab-01-orchestration/" />
+  <Folder Name="/labs/typescript/lab-01-orchestration/solution/">
+    <Project Path="labs/typescript/lab-01-orchestration/solution/AppHost/AppHost.csproj" />
+  </Folder>
+  <Folder Name="/labs/typescript/lab-01-orchestration/start/">
+    <Project Path="labs/typescript/lab-01-orchestration/start/AppHost/AppHost.csproj" />
+  </Folder>
+  <Folder Name="/labs/typescript/lab-02-recovery/" />
+  <Folder Name="/labs/typescript/lab-02-recovery/solution/">
+    <Project Path="labs/typescript/lab-02-recovery/solution/AppHost/AppHost.csproj" />
+  </Folder>
+  <Folder Name="/labs/typescript/lab-02-recovery/start/">
+    <Project Path="labs/typescript/lab-02-recovery/start/AppHost/AppHost.csproj" />
+  </Folder>
+  <Folder Name="/samples/" />
+  <Folder Name="/samples/completed-workshop/">
+    <Project Path="samples/completed-workshop/AppHost/AppHost.csproj" />
+    <Project Path="samples/completed-workshop/Workshop.csproj" />
+  </Folder>
+  <Folder Name="/samples/order-stock-consistency/">
+    <Project Path="samples/order-stock-consistency/AppHost/AppHost.csproj" />
+    <Project Path="samples/order-stock-consistency/StockConsistency.csproj" />
+  </Folder>
+  <Folder Name="/samples/source-generator/">
+    <Project Path="samples/source-generator/AppHost/AppHost.csproj" />
+    <Project Path="samples/source-generator/TripSourceGenerator.csproj" />
+  </Folder>
+  <Folder Name="/samples/typescript-order-recovery/">
+    <Project Path="samples/typescript-order-recovery/AppHost/AppHost.csproj" />
+  </Folder>
+  <Folder Name="/shared/">
+    <Project Path="shared/Workshop.Common/Workshop.Common.csproj" />
+    <Project Path="shared/Workshop.ServiceDefaults/Workshop.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Workshop.Tests/Workshop.Tests.csproj" />
+  </Folder>
+</Solution>

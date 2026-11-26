@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <Import Project="..\..\shared\Workshop.App.props" />
+  <PropertyGroup>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.DurableTask.Generators" Version="1.0.0" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="..\..\shared\Hosting\Program.cs" />
+    <Compile Remove="..\..\shared\Hosting\HttpApi.cs" />
+    <Compile Remove="..\..\labs\lab-01-orchestration\Api.cs" />
+  </ItemGroup>
+</Project>
