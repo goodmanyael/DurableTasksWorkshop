@@ -32,6 +32,41 @@ For students use [their lab's local AppHost](../labs/README.md#run-with-aspire-r
 not the instructor sample. [Preflight](preflight.md) lists pinned packages and prerequisites.
 No paid model endpoint or Azure subscription is needed.
 
+## Choose your AI provider (Offline Scripted or GitHub Copilot)
+
+The shared [provider factory](../shared/Workshop.Common/WorkshopAiProvider.cs) registers
+Support/Policy/Tone in Labs 2–5 and TravelConcierge/Compliance/Finance in the completed
+sample. The default `scripted` uses existing deterministic chat clients, offline.
+For live agents, [install Copilot CLI](preflight.md#6-optional-install-and-authenticate-github-copilot-cli),
+verify `copilot --version` and `gh auth status`, and complete Copilot CLI sign-in.
+Your existing GitHub Copilot license is used; no Foundry or Azure subscription is needed.
+
+```powershell
+$env:WORKSHOP_AI_PROVIDER = 'copilot'
+# Optional: $env:WORKSHOP_COPILOT_MODEL = '<available-model-id>'
+aspire start --apphost samples\completed-workshop\AppHost\AppHost.csproj --isolated
+```
+
+Set `$env:WORKSHOP_AI_PROVIDER = 'scripted'` to return offline. Unset/empty selects scripted;
+unknown values throw `ArgumentException`. Lab 4/5 and sample AppHosts forward both variables.
+Restart the AppHost after changing settings and use fresh session/instance IDs when switching.
+
+The pinned `Microsoft.Agents.AI.GitHub.Copilot` **1.23.0** uses `GitHub.Copilot.SDK` **1.0.14**.
+One host-owned `CopilotClient` is disposed with the host. A `DelegatingAIAgent` records
+successful non-streaming and streaming turns in the same inventory evidence stores.
+These agents only draft from prompt context: an empty `AvailableTools` allowlist disables
+CLI tools, and `OnPermissionRequest` immediately rejects every permission request.
+The adapter preserves both restrictions when creating or resuming Copilot sessions.
+The inner Copilot agent persists its session ID; durable registrations therefore use
+`DurableAgentHistoryReplayMode.CurrentRequestOnly` with provider key `workshop.copilot.v1`.
+Keep Copilot runtime state across worker restarts; deleting that state cannot be repaired
+from DTS alone. Evidence counts user messages in the current request, not Copilot's full
+runtime history. Interrupted calls may repeat before checkpointing.
+
+Live mode sends prompts/replies to Copilot and stores local evidence: use synthetic data.
+It changes draft wording, not business inventory or exact human approval requirements.
+Automated scripted text/turn-count checks must run with `WORKSHOP_AI_PROVIDER=scripted`.
+
 ## Ordinary orchestration first
 
 The naive API shows CheckEligibility → FlightEstimate (`$680.00 USD`) →

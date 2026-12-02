@@ -41,6 +41,30 @@ $sdkPackages = $projects | ForEach-Object {
     }
 } | Sort-Object Include, Version -Unique
 $packages = @($packages) + @($sdkPackages)
+$copilotPins = @{
+    'Microsoft.Agents.AI.GitHub.Copilot' = '1.23.0'
+    'GitHub.Copilot.SDK' = '1.0.14'
+}
+foreach ($id in $copilotPins.Keys)
+{
+    $version = $copilotPins[$id]
+    foreach ($lockFile in Get-ChildItem (Join-Path $root 'shared'), (Join-Path $root 'labs'), (Join-Path $root 'samples'), (Join-Path $root 'tests') -Recurse -Filter packages.lock.json)
+    {
+        $lock = Get-Content $lockFile.FullName -Raw | ConvertFrom-Json
+        foreach ($framework in $lock.dependencies.PSObject.Properties)
+        {
+            $dependency = $framework.Value.$id
+            if ($dependency -and $dependency.resolved -ne $version)
+            {
+                throw "$id must resolve to $version in $($lockFile.FullName)."
+            }
+        }
+    }
+    if ($id -notin $packages.Include)
+    {
+        $packages += [pscustomobject]@{ Include = $id; Version = $version }
+    }
+}
 foreach ($projectFile in $projects)
 {
     $lockPath = Join-Path $projectFile.DirectoryName 'packages.lock.json'

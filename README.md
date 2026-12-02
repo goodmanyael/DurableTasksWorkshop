@@ -1,8 +1,8 @@
 # Durable Tasks Workshop
 
-**Before you start:** We assume you have forked the workshop repository and cloned **your fork**, so you can commit and push your lab changes to your own repository. Work from that clone's repository root. If your account cannot fork this private repository, ask the instructor for access before class.
+**Before you start:** We assume you have forked the workshop repository and cloned **your fork**, so you can commit and push your lab changes to your own repository. Work from that clone's repository root.
 
-Private work in progress for **Durable Agents and Durable Agent Workflows in .NET**, an AI NEXT hands-on course.
+Hands-on workshop for **Durable Agents and Durable Agent Workflows in .NET**.
 
 **Instructor / learner separation:** project [ConferenceTrip & PassBooking demos](samples/README.md), not the students' answers. Learners practice **WidgetOrder** in .NET Labs 1–5 and TS Labs 1–2: OrderWorkflow, Validate/Price/Delivery, widget reservations and Support/Policy/Tone stay unchanged.
 
@@ -11,6 +11,64 @@ Private work in progress for **Durable Agents and Durable Agent Workflows in .NE
 **One course, 180 minutes, delivered twice.** Instructor: lose a ConferenceTrip manager wait, then make it durable. Students transfer the primitives to WidgetOrder. Add atomic pass/widget holds, durable sessions and specialist coordination afterward. The local examples need no paid model endpoint or Azure subscription.
 
 ## Start here
+
+### Install and verify prerequisites
+
+Use PowerShell 7 for the workshop commands. Install the tools below, reopen your terminal, start Docker Desktop in Linux-container mode, then run the checks. The [preflight guide](docs/preflight.md#prerequisites-summary-table) includes step-by-step setup, authentication and troubleshooting.
+
+| Tool | Minimum version | Verify command | Install command (Windows / macOS) |
+|---|---|---|---|
+| .NET 10 SDK | 10.0.403+ within 10.0.4xx | `dotnet --version` | `winget install Microsoft.DotNet.SDK.10` / `brew install --cask dotnet-sdk@10` |
+| Docker Desktop | Current supported; Linux containers running | `docker info` | `winget install Docker.DockerDesktop` / `brew install --cask docker` |
+| Aspire CLI | Current stable compatible with pinned 13.6.5 AppHosts | `aspire --version`; `aspire doctor` | `iex "& { $(irm https://aspire.dev/install.ps1) }"` / `curl -sSL https://aspire.dev/install.sh \| bash` |
+| Git | Current supported 2.x | `git --version` | `winget install Git.Git` / `brew install git` |
+| GitHub CLI | Current supported 2.x | `gh version`; `gh auth status` | `winget install GitHub.cli` / `brew install gh` |
+| PowerShell 7 | 7+ | `pwsh --version` | `winget install Microsoft.PowerShell` / `brew install powershell` |
+| GitHub Copilot CLI (optional live AI) | Current supported | `copilot --version` | `winget install GitHub.Copilot` / `npm install -g @github/copilot` (requires Node.js) |
+| Node.js (optional TypeScript preview) | 22.13+ | `node --version` | `winget install OpenJS.NodeJS.22` / `brew install node@22` |
+
+Aspire alternative: `dotnet tool install -g Aspire.Cli` after installing .NET (choose only one Aspire install method). For macOS, follow installer PATH guidance. To get your own course checkout:
+
+```powershell
+gh auth login
+gh auth status
+gh repo fork tamirdresher/DurableTasksWorkshop --clone
+Set-Location DurableTasksWorkshop
+```
+
+Alternatively fork in the browser and `git clone <your-fork-url>`.
+
+### Choose your AI provider (Offline Scripted or GitHub Copilot)
+
+`scripted` is the offline default: no credentials, model download or subscription needed.
+Live AI uses **your existing GitHub Copilot license**, not Foundry or an Azure subscription.
+Install Copilot CLI using the table above, verify `copilot --version` and `gh auth status`,
+and run `copilot` once to complete its own sign-in if needed. Your organization must allow it.
+
+Set the provider **before launching the AppHost**:
+
+```powershell
+$env:WORKSHOP_AI_PROVIDER = 'copilot'
+# Optional: choose a model available to your Copilot account.
+# $env:WORKSHOP_COPILOT_MODEL = '<available-model-id>'
+aspire start --apphost labs\lab-04-durable-agents\start\AppHost\AppHost.csproj --isolated
+```
+
+Use the same settings for Lab 5 or `samples\completed-workshop\AppHost\AppHost.csproj`.
+To return offline, set `$env:WORKSHOP_AI_PROVIDER = 'scripted'` and remove an optional model
+with `Remove-Item Env:WORKSHOP_COPILOT_MODEL -ErrorAction SilentlyContinue`.
+An unset or empty provider also means scripted; unknown values fail fast.
+Restart the AppHost after changing these values, and use **fresh session/instance IDs** when
+switching providers. Labs 2–5 share the provider factory; the Lab 4/5 and completed-sample
+AppHosts explicitly forward these settings to their worker.
+
+Both providers record calls in `/evidence`. Copilot retains conversation history in its
+runtime; DTS sends only the current request with provider key `workshop.copilot.v1`.
+Keep Copilot runtime/session state on worker restart: DTS alone cannot reconstruct a deleted
+Copilot session. Live wording and model outputs vary; scripted-only text/turn-count assertions
+in automated validation require `scripted`. A call interrupted before checkpointing can repeat.
+Prompts and replies are sent to Copilot in live mode and saved in the local evidence store:
+use synthetic course data only. Neither provider authorizes inventory effects or human approval.
 
 | Material | Purpose |
 |---|---|

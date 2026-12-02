@@ -42,6 +42,14 @@
         "resolved": "5.2.1",
         "contentHash": "wHARzQA695jwwKreOzNsq54KiGqKP38tv8hi8e2FXDEC/sA6BtrX90tVPDkOfVu13PbEzr00TCV8coikl+D1Iw=="
       },
+      "GitHub.Copilot.SDK": {
+        "type": "Transitive",
+        "resolved": "1.0.14",
+        "contentHash": "4CeP8FASZhu9qTja+kkCYrqLAS8dOAwzXFmOyz9fomHtvCathrwDtYSmitVj4kiAuaRjY4s40maP0KMxKl5o3A==",
+        "dependencies": {
+          "Microsoft.Extensions.AI.Abstractions": "10.2.0"
+        }
+      },
       "Google.Protobuf": {
         "type": "Transitive",
         "resolved": "3.36.2",
@@ -109,6 +117,16 @@
           "Microsoft.ML.Tokenizers": "2.0.0",
           "Newtonsoft.Json": "13.0.4",
           "OpenTelemetry.Api": "1.18.0"
+        }
+      },
+      "Microsoft.Agents.AI.GitHub.Copilot": {
+        "type": "Transitive",
+        "resolved": "1.23.0",
+        "contentHash": "ZqgPpTJJQfRzbG+txusMpGGPtH9NboPstddM7gvtbqr7bauvVq0yhceIDaqGMtJ2lsEWBSCHNxv9COfPP6Sxnw==",
+        "dependencies": {
+          "GitHub.Copilot.SDK": "1.0.14",
+          "Microsoft.Agents.AI.Abstractions": "1.23.0",
+          "Microsoft.Extensions.AI.Abstractions": "10.10.1"
         }
       },
       "Microsoft.Agents.AI.Workflows": {
@@ -587,6 +605,7 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.Agents.AI.DurableTask": "[1.16.0, )",
+          "Microsoft.Agents.AI.GitHub.Copilot": "[1.23.0, )",
           "Microsoft.Data.Sqlite": "[10.0.14, )",
           "Microsoft.DurableTask.Client.AzureManaged": "[1.28.0, )",
           "Microsoft.DurableTask.Worker.AzureManaged": "[1.28.0, )",

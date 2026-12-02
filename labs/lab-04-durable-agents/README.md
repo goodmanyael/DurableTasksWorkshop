@@ -3,10 +3,31 @@
 **Time:** 25 minutes. **Goal:** run a scripted agent through the durable boundary,
 recover its session, and avoid regenerating a recorded order explanation.
 
+## Choose your AI provider (Offline Scripted or GitHub Copilot)
+
+The default is offline `scripted`. For live LLM responses, install Copilot CLI using
+[preflight](../../docs/preflight.md#6-optional-install-and-authenticate-github-copilot-cli),
+verify `copilot --version` and `gh auth status`, and finish Copilot CLI sign-in.
+Your existing GitHub Copilot license is sufficient; no Foundry or Azure subscription is needed.
+Before launching the AppHost:
+
+```powershell
+$env:WORKSHOP_AI_PROVIDER = 'copilot'
+# Optional: $env:WORKSHOP_COPILOT_MODEL = '<available-model-id>'
+aspire start --apphost labs\lab-04-durable-agents\start\AppHost\AppHost.csproj --isolated
+```
+
+Set `$env:WORKSHOP_AI_PROVIDER = 'scripted'` to return offline. Restart the AppHost
+after changes and use fresh session/instance IDs when switching providers.
+Both modes record `/evidence`; live wording varies and current-request evidence counts
+do not include Copilot's stored conversation history. Keep Copilot runtime state for
+session recovery; DTS does not recreate deleted Copilot sessions.
+The exact synthetic text/turn-count checks below and automated scripts assume `scripted`.
+
 ## What you are building
 
 An assistant explains an immutable inventory proposal without changing or approving
-it. The provider is `ScriptedChatClient`: its responses are fixed, not a real LLM.
+it. The default provider is `ScriptedChatClient`: its responses are fixed, not a real LLM.
 The durable agent integration stores session/turn state in DTS. A provider call
 interrupted before checkpointing can repeat; this is not an exactly-once guarantee.
 

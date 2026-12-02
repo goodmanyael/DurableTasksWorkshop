@@ -2,7 +2,27 @@
 
 This sample uses a single ASP.NET Core process for the HTTP API and durable worker.
 It is independent of the learners' WidgetOrder workflows. Its travel estimates and
-TravelConcierge/Compliance/Finance responses are synthetic.
+TravelConcierge/Compliance/Finance responses are synthetic by default.
+
+## Choose your AI provider (Offline Scripted or GitHub Copilot)
+
+Offline `scripted` is the default. For live TravelConcierge/Compliance/Finance agents,
+install and sign in to Copilot CLI via [preflight](../../docs/preflight.md#6-optional-install-and-authenticate-github-copilot-cli).
+Verify `copilot --version` and `gh auth status`; use your existing GitHub Copilot license,
+with no Foundry resource or Azure subscription needed.
+
+```powershell
+$env:WORKSHOP_AI_PROVIDER = 'copilot'
+# Optional: $env:WORKSHOP_COPILOT_MODEL = '<available-model-id>'
+aspire start --apphost samples\completed-workshop\AppHost\AppHost.csproj --isolated
+```
+
+Return offline with `$env:WORKSHOP_AI_PROVIDER = 'scripted'`. Restart the AppHost after
+changes and use fresh session/instance IDs when switching providers. Both modes record
+`/evidence`; live wording varies, while business approval and immutable proposals are
+unchanged. Copilot evidence counts current-request user turns, not prior runtime history.
+Keep Copilot session state for recovery; DTS cannot recreate deleted runtime sessions.
+Exact synthetic-response assertions in validation require `scripted`.
 
 From the repository root:
 

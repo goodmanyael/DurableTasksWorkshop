@@ -25,6 +25,8 @@ var api = builder.AddProject("worker", Path.GetFullPath("..\\Workshop.csproj", b
         $"Endpoint={emulator.GetEndpoint("grpc")};TaskHub={hub};Authentication=None"))
     .WithEnvironment("WORKSHOP_STATE_DIR", state)
     .WithEnvironment("WORKSHOP_DB", database)
+    .WithEnvironment("WORKSHOP_AI_PROVIDER", Environment.GetEnvironmentVariable("WORKSHOP_AI_PROVIDER") ?? "scripted")
+    .WithEnvironment("WORKSHOP_COPILOT_MODEL", Environment.GetEnvironmentVariable("WORKSHOP_COPILOT_MODEL") ?? "")
     .WaitFor(emulator);
 
 var id = $"demo-{Guid.NewGuid():N}"[..13];

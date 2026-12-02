@@ -75,7 +75,10 @@ public sealed class AppHostManifestTests
             Assert.Contains(".WaitFor(emulator)", program);
             Assert.DoesNotContain("Host.Configure(", program);
             Assert.DoesNotContain("WorkshopHost.", program);
-            Assert.DoesNotContain("Environment.GetEnvironmentVariable(", program);
+            foreach (var line in program.Split('\n').Where(line => line.Contains("Environment.GetEnvironmentVariable(")))
+            {
+                Assert.True(line.Contains("WORKSHOP_AI_PROVIDER") || line.Contains("WORKSHOP_COPILOT_MODEL"), line);
+            }
             Assert.Contains(".WithEnvironment(\"DTS_CONNECTION\", ReferenceExpression.Create(", program);
             Assert.DoesNotContain("LabSelection", program);
             Assert.True(File.Exists(Path.GetFullPath(project.Descendants("Import").Single().Attribute("Project")!.Value, folder)));
@@ -104,6 +107,20 @@ public sealed class AppHostManifestTests
                 Assert.Equal(Path.GetFullPath("..", folder), Path.GetDirectoryName(references[0]));
             }
         }
+    }
+
+    [Theory]
+    [InlineData("labs/lab-04-durable-agents/start")]
+    [InlineData("labs/lab-04-durable-agents/solution")]
+    [InlineData("labs/lab-05-agent-workflows/start")]
+    [InlineData("labs/lab-05-agent-workflows/solution")]
+    [InlineData("samples/completed-workshop")]
+    public void AgentHostsForwardProviderAndModelToWorker(string path)
+    {
+        var source = File.ReadAllText(Path.Combine(FindRoot(),
+            path.Replace('/', Path.DirectorySeparatorChar), "AppHost", "Program.cs"));
+        Assert.Contains(".WithEnvironment(\"WORKSHOP_AI_PROVIDER\", Environment.GetEnvironmentVariable(\"WORKSHOP_AI_PROVIDER\") ?? \"scripted\")", source);
+        Assert.Contains(".WithEnvironment(\"WORKSHOP_COPILOT_MODEL\", Environment.GetEnvironmentVariable(\"WORKSHOP_COPILOT_MODEL\") ?? \"\")", source);
     }
 
     [Theory]

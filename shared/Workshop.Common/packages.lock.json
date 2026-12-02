@@ -28,6 +28,19 @@
           "OpenTelemetry.Api": "1.18.0"
         }
       },
+      "Microsoft.Agents.AI.GitHub.Copilot": {
+        "type": "Direct",
+        "requested": "[1.23.0, )",
+        "resolved": "1.23.0",
+        "contentHash": "ZqgPpTJJQfRzbG+txusMpGGPtH9NboPstddM7gvtbqr7bauvVq0yhceIDaqGMtJ2lsEWBSCHNxv9COfPP6Sxnw==",
+        "dependencies": {
+          "GitHub.Copilot.SDK": "1.0.14",
+          "Microsoft.Agents.AI.Abstractions": "1.23.0",
+          "Microsoft.Extensions.AI.Abstractions": "10.10.1",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.12",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.12"
+        }
+      },
       "Microsoft.Data.Sqlite": {
         "type": "Direct",
         "requested": "[10.0.14, )",
@@ -131,6 +144,15 @@
         "contentHash": "wHARzQA695jwwKreOzNsq54KiGqKP38tv8hi8e2FXDEC/sA6BtrX90tVPDkOfVu13PbEzr00TCV8coikl+D1Iw==",
         "dependencies": {
           "System.Diagnostics.EventLog": "6.0.0"
+        }
+      },
+      "GitHub.Copilot.SDK": {
+        "type": "Transitive",
+        "resolved": "1.0.14",
+        "contentHash": "4CeP8FASZhu9qTja+kkCYrqLAS8dOAwzXFmOyz9fomHtvCathrwDtYSmitVj4kiAuaRjY4s40maP0KMxKl5o3A==",
+        "dependencies": {
+          "Microsoft.Extensions.AI.Abstractions": "10.2.0",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.2"
         }
       },
       "Google.Protobuf": {

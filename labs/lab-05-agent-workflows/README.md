@@ -3,11 +3,30 @@
 **Time:** 20 minutes. **Goal:** start two independent durable specialist turns,
 join them and synthesize a draft without taking an external action.
 
+## Choose your AI provider (Offline Scripted or GitHub Copilot)
+
+Leave `WORKSHOP_AI_PROVIDER` unset for offline `scripted` responses. For live AI,
+install and sign in to Copilot CLI via [preflight](../../docs/preflight.md#6-optional-install-and-authenticate-github-copilot-cli),
+then verify `copilot --version` and `gh auth status`. Use your existing GitHub Copilot
+license; no Foundry or Azure subscription is needed.
+
+```powershell
+$env:WORKSHOP_AI_PROVIDER = 'copilot'
+# Optional: $env:WORKSHOP_COPILOT_MODEL = '<available-model-id>'
+aspire start --apphost labs\lab-05-agent-workflows\start\AppHost\AppHost.csproj --isolated
+```
+
+Set `$env:WORKSHOP_AI_PROVIDER = 'scripted'` to return offline. Restart the AppHost
+after changes and use fresh session/instance IDs when switching providers. Both modes
+record `/evidence`; live wording varies and only current-request user turns are counted
+for Copilot, whose runtime retains prior conversation history. Keep that runtime state
+for recovery. Exact synthetic-output checks and automated validation assume `scripted`.
+
 ## What you are building
 
 A shopper reports a damaged parcel. Policy and Tone each provide a scripted
 recommendation; Support combines both into a draft. The output is not sent, and no
-refund, booking or inventory action is authorized. The provider is fixed and local,
+refund, booking or inventory action is authorized. The default provider is fixed and local,
 not a model whose quality or routing is being evaluated.
 
 The starter contains completed earlier labs, a registered `Triage` orchestration and
