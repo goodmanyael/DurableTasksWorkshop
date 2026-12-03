@@ -5,6 +5,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!--
+      Aspire's orchestrator (DCP) and dashboard come from the NuGet packages pinned in each AppHost's
+      packages.lock.json, not from the Aspire CLI installed on the machine. Every laptop runs the versions
+      this workshop was tested with, whichever Aspire CLI it has, and IDE launches need no CLI at all.
+      Aspire 13.6 reports that choice as warning ASPIRE010 on every AppHost build, so it is turned off here.
+      Newer Aspire versions require the CLI bundle for C# AppHosts: revisit both settings when upgrading
+      from 13.6.5. https://aka.ms/aspire/diagnostics/aspire010
+    -->
+    <AspireUseCliBundle>false</AspireUseCliBundle>
+    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" Version="13.6.5" />

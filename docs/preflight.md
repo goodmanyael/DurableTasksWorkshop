@@ -108,6 +108,8 @@ dotnet build DurableAgentsWorkshop.slnx --no-restore
 dotnet test DurableAgentsWorkshop.slnx --no-restore
 ```
 
+The AppHosts take Aspire's orchestrator and dashboard from pinned NuGet packages rather than from your installed Aspire CLI, so every machine runs the tested versions. Aspire reports that choice as warning ASPIRE010; `shared/Workshop.AppHost.props` turns it off and explains why.
+
 Use your machine-approved NuGet sources; no repository-specific feed configuration is required. If restore fails, bring the error to the instructor rather than changing registries. Setup on an unaffiliated clean machine has not been verified. SDK and container-image access are separate prerequisites. No npm installation is needed for the offline core .NET labs.
 
 Root restore prepares the AppHosts, solutions, Labs 2–5 and the Lab 1 starter's
