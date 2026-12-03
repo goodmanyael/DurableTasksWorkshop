@@ -32,7 +32,7 @@
         "type": "Direct",
         "requested": "[1.23.0, )",
         "resolved": "1.23.0",
-        "contentHash": "ZqgPpTJJQfRzbG+txusMpGGPtH9NboPstddM7gvtbqr7bauvVq0yhceIDaqGMtJ2lsEWBSCHNxv9COfPP6Sxnw==",
+        "contentHash": "BcXqglRZFg2+hPdSrLRlbhQD8ckU3Ec/CSHyOaAl5mx7+nqwgHJ185TmYFwx3XHhEAhU5AJd2L35SJp+9AO/3Q==",
         "dependencies": {
           "GitHub.Copilot.SDK": "1.0.14",
           "Microsoft.Agents.AI.Abstractions": "1.23.0",
@@ -149,7 +149,7 @@
       "GitHub.Copilot.SDK": {
         "type": "Transitive",
         "resolved": "1.0.14",
-        "contentHash": "4CeP8FASZhu9qTja+kkCYrqLAS8dOAwzXFmOyz9fomHtvCathrwDtYSmitVj4kiAuaRjY4s40maP0KMxKl5o3A==",
+        "contentHash": "soxTYo6FvEFCtWL/FzLCoSok0wdC2HPCBsHpyh2nosBvGVZT8m2dTfcoOorVodvE0zdtaCR3jiCe1qGcnM4gFw==",
         "dependencies": {
           "Microsoft.Extensions.AI.Abstractions": "10.2.0",
           "Microsoft.Extensions.Logging.Abstractions": "10.0.2"
