@@ -109,10 +109,11 @@ public static class OrderWorkflow
         TaskOrchestrationContext context, OrderRequest request, TaskOptions options) =>
         context.CallActivityAsync<ReservationResult>("Reserve", request, options);
 
-    public static Task<string> AgentTurnAsync(TaskOrchestrationContext context, string prompt, bool starter)
+    public static async Task<string> AgentTurnAsync(TaskOrchestrationContext context, string prompt, bool starter)
     {
-        // TODO: Get the durable Support agent, create a session, and return its response text.
-        throw new NotImplementedException("Lab 4: use the durable agent boundary, not IChatClient.");
+        var agent = context.GetAgent("Support");
+        var session = await agent.CreateSessionAsync();
+        return (await agent.RunAsync(prompt, session)).Text;
     }
 
     public static async Task<string[]> ExpertsAsync(TaskOrchestrationContext context, TriageRequest request)
