@@ -106,11 +106,8 @@ public static class OrderWorkflow
         context.CurrentUtcDateTime.AddMinutes(3);
 
     public static Task<ReservationResult> ReserveAsync(
-        TaskOrchestrationContext context, OrderRequest request, TaskOptions options)
-    {
-        // TODO: Schedule Reserve with request and retry options. Do not query SQLite here.
-        throw new NotImplementedException("Lab 3: schedule the inventory-owned atomic reservation.");
-    }
+        TaskOrchestrationContext context, OrderRequest request, TaskOptions options) =>
+        context.CallActivityAsync<ReservationResult>("Reserve", request, options);
 
     public static async Task<string> AgentTurnAsync(TaskOrchestrationContext context, string prompt, bool starter)
     {
