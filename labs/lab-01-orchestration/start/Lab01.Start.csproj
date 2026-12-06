@@ -14,5 +14,7 @@
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
     <PackageReference Include="Scalar.AspNetCore" Version="2.21.0" />
+    <PackageReference Include="Microsoft.DurableTask.Worker.AzureManaged" Version="1.28.0" />
+    <PackageReference Include="Microsoft.DurableTask.Client.AzureManaged" Version="1.28.0" />
   </ItemGroup>
 </Project>
