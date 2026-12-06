@@ -1,5 +1,3 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using Microsoft.DurableTask;
 using Microsoft.DurableTask.Client;
 using Microsoft.DurableTask.Client.AzureManaged;
@@ -43,40 +41,6 @@ app.MapScalarApiReference(options =>
     options.DisableTelemetry().DisableAgent().HideDeveloperTools().HideClientButton().DisableDefaultFonts());
 app.MapGet("/", () => Results.Redirect("/scalar/v1")).ExcludeFromDescription();
 Lab1Api.MapNaiveEndpoints(app);
-
-app.MapPost("/orders/{orderId}", async (string orderId, DurableTaskClient client, CancellationToken token) =>
-{
-    var instanceId = await client.ScheduleNewOrchestrationInstanceAsync("Basics", new OrderRequest(orderId),
-        new StartOrchestrationOptions { InstanceId = $"basics-{orderId}" }, token);
-    return Results.Accepted($"/orders/{Uri.EscapeDataString(instanceId)}", new { instanceId });
-});
-app.MapGet("/orders/{instanceId}", async (string instanceId, DurableTaskClient client, CancellationToken token) =>
-{
-    var instance = await client.GetInstanceAsync(instanceId, true, token);
-    return instance is null ? Results.NotFound() : Results.Ok(new
-    {
-        instance.InstanceId,
-        RuntimeStatus = instance.RuntimeStatus.ToString(),
-        instance.SerializedCustomStatus,
-        instance.SerializedOutput,
-        instance.FailureDetails
-    });
-});
-app.MapGet("/orders/{instanceId}/history", async (string instanceId, DurableTaskClient client, CancellationToken token) =>
-{
-    var history = await client.GetOrchestrationHistoryAsync(instanceId, token);
-    var options = new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } };
-    return Results.Ok(history.Select(item => JsonSerializer.SerializeToElement(item, item.GetType(), options)));
-});
-app.MapPost("/orders/{instanceId}/decision", async (
-    string instanceId, Decision decision, DurableTaskClient client, CancellationToken token) =>
-{
-    if (string.IsNullOrWhiteSpace(decision.ProposalId))
-    {
-        return Results.BadRequest("Proposal ID is required.");
-    }
-    await client.RaiseEventAsync(instanceId, "decision", decision, token);
-    return Results.Accepted();
-});
+Lab1DurableApi.MapDurableEndpoints(app);
 
 await app.RunAsync();
